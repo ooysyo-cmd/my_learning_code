@@ -1,0 +1,46 @@
+<?xml version="1.0"?>
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro">
+    <xacro:include filename="$(find robot_description)/urdf/fishbot/common_inertia.xacro" />
+    <xacro:macro name="caster_xacro" params="caster_name xyz">
+    <link name="${caster_name}_link">
+        
+        <visual name="">
+            
+            <origin xyz="0.0 0.0 0.0" rpy="0.0 0.0 0.0"/>
+            <geometry>
+                <sphere radius="0.016"/>
+            </geometry>
+            <material name="">
+                <color rgba="0.0 0.0 0.0 1.0"/>
+                
+            </material>
+        </visual>
+        <collision>
+            <origin xyz="0.0 0.0 0.0" rpy="0.0 0.0 0.0"/>
+            <geometry>
+                 <sphere radius="0.016"/>
+            </geometry>
+        </collision>
+        <xacro:sphere_inertia m="0.01" r="0.016" />
+    </link>
+    <!--连续关节，可以绕轴无限制旋转  axis 沿y轴正方向旋转-->
+    <joint name="${caster_name}_joint" type="fixed">
+        <origin xyz="${xyz}" rpy="0.0 0.0 0.0"/>
+        <parent link="base_link"/>
+        <child link="${caster_name}_link"/>
+        <axis xyz="0.0 0.0 0.0"/>
+        <limit lower="0.0" upper="0.0" effort="0.0" velocity="0.0"/>
+    </joint>
+
+    <gazebo reference="${caster_name}_link">
+        <material>Gazebo/Black</material>
+    </gazebo>
+    <gazebo reference="${caster_name}_link">
+        <mu1 value = "0.0" />
+        <mu2 value = "0.0" />
+        <kp value = "10000000.0" />
+        <kd value = "1.0" />
+    </gazebo>
+    </xacro:macro>
+</robot>
+<!--万向轮用fixed,摩擦力为0即可，不驱动，由于只被动的动，起支撑作用，简化-->

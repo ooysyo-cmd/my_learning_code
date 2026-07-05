@@ -1,0 +1,44 @@
+<?xml version="1.0"?>
+<robot xmlns:xacro="http://ros.org/wiki/xacro">
+    <!--编写质量和惯性的专属宏定义，rviz中质量为球体，惯性为长方体，盒子越大，转动惯量越大，方向为惯量主轴方向-->
+    <!--xacro中的参数必须分开，要不然就成了必须填的参数，不填就报错-->
+    <!-- 长方体惯性 w=x方向宽, h=y方向高, d=z方向深 -->
+    <xacro:macro name="box_inertia" params="m w h d x:=0.0 y:=0.0 z:=0.0 roll:=0.0 pitch:=0.0 yaw:=0.0">
+        <inertial>
+            <origin xyz="${x} ${y} ${z}" rpy="${roll} ${pitch} ${yaw}" />
+            <mass value="${m}" />
+            <inertia ixx="${(m/12) * (h*h + d*d)}" ixy="0.0" ixz="0.0"
+                     iyy="${(m/12) * (w*w + d*d)}" iyz="0.0"
+                     izz="${(m/12) * (w*w + h*h)}" />
+        </inertial>
+    </xacro:macro>
+
+    <!--
+        圆柱体惯性
+        axis: 圆柱轴方向 "x"/"y"/"z", 默认 "z"
+        Iperp = 绕垂直轴（难转）, Iax = 绕圆柱轴（容易转）
+    -->
+    <xacro:macro name="cylinder_inertia" params="m r h axis:=z x:=0.0 y:=0.0 z:=0.0 roll:=0.0 pitch:=0.0 yaw:=0.0">
+        <xacro:property name="Iperp" value="${(m/12) * (3*r*r + h*h)}" />
+        <xacro:property name="Iax" value="${(m/2) * (r*r)}" />
+        <inertial>
+            <origin xyz="${x} ${y} ${z}" rpy="${roll} ${pitch} ${yaw}" />
+            <mass value="${m}" />
+            <inertia ixx="${Iax if axis=='x' else Iperp}" ixy="0.0" ixz="0.0"
+                     iyy="${Iax if axis=='y' else Iperp}" iyz="0.0"
+                     izz="${Iax if axis=='z' else Iperp}" />
+        </inertial>
+    </xacro:macro>
+
+    <!-- 球体惯性（三个轴一样） -->
+    <xacro:macro name="sphere_inertia" params="m r x:=0.0 y:=0.0 z:=0.0 roll:=0.0 pitch:=0.0 yaw:=0.0">
+        <inertial>
+            <origin xyz="${x} ${y} ${z}" rpy="${roll} ${pitch} ${yaw}" />
+            <mass value="${m}" />
+            <inertia ixx="${(2/5) * m * (r*r)}" ixy="0.0" ixz="0.0"
+                     iyy="${(2/5) * m * (r*r)}" iyz="0.0"
+                     izz="${(2/5) * m * (r*r)}" />
+        </inertial>
+    </xacro:macro>
+
+</robot>

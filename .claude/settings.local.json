@@ -1,0 +1,14 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(colcon build *)",
+      "Bash(ign gazebo *)",
+      "Bash(gz sim *)",
+      "Read(//home/ysy/**)",
+      "Bash(identify /home/ysy/Documents/picture/map1.png)",
+      "Bash(convert /home/ysy/Documents/picture/map1.png -colorspace Gray /home/ysy/My_bot_learning/base_fishbot_ws/src/robot_description/maps/map1.pgm)",
+      "Bash(identify /home/ysy/My_bot_learning/base_fishbot_ws/src/robot_description/maps/map1.pgm)",
+      "Bash(convert --version)"
+    ]
+  }
+}

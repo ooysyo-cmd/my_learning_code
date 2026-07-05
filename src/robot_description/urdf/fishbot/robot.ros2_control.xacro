@@ -1,0 +1,50 @@
+<?xml version="1.0"?>
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro">
+    <xacro:macro name="robot_ros2_control">
+<!--大框架 ，关键。system 表示这是一个完整的机器人系统（多关节），不是单个传感器（sensor）或单个电机（actuator）-->
+        <ros2_control name="RobotGazeboSystem" type="system">
+<!--虚拟硬件插件 真实机器人  ROS2  真实电机驱动  电机转动
+仿真机器人 ROS2  GazeboSystem插件  Gazebo物理引擎 虚拟电机转动-->
+            <hardware>
+                <plugin>gazebo_ros2_control/GazeboSystem</plugin>
+            </hardware>
+            <joint name="left_wheel_joint" >
+                <!--命令借口，能对关节下什么命令-->
+                <command_interface name="velocity">
+                    <param name="min">-1</param>
+                    <param name="max">1</param>
+                </command_interface>
+                <command_interface name="effort">
+                    <param name="min">-0.1</param>
+                    <param name="max">0.1</param>
+                </command_interface>
+
+                <!--状态接口，能从关节读到什么信息-->
+                <state_interface name="position" />
+                <state_interface name="velocity" />
+                <state_interface name="effort" />
+            </joint>
+
+            <joint name="right_wheel_joint" >
+                <command_interface name="velocity">
+                    <param name="min">-1</param>
+                    <param name="max">1</param>
+                </command_interface>
+                <command_interface name="effort">
+                    <param name="min">-0.1</param>
+                    <param name="max">0.1</param>
+                </command_interface>
+                <state_interface name="position" />
+                <state_interface name="velocity" />
+                <state_interface name="effort" />
+            </joint>
+        </ros2_control>
+<!--和那个插件作用一样，但是这个想模块一样，更方便更换各种东西-->
+    <gazebo>
+        <plugin filename="libgazebo_ros2_control.so" name="gazebo_ros2_control">
+            <parameters>$(find robot_description)/config/robot_ros2_controller.yaml</parameters>
+        </plugin>
+    </gazebo>
+    </xacro:macro>
+</robot>
+<!--个文件是 ros2_control 的"配置文件"。没有它，ROS2 不知道你有几个关节、怎么控制。有了它，加上对应的控制器配置（YAML文件），/cmd_vel 消息才能最终驱动轮子转起来。-->

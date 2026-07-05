@@ -1,0 +1,8 @@
+
+  source /home/ysy/turtlebot3_ws/install/setup.bash
+  source /home/ysy/My_bot_learning/base_fishbot_ws/install/setup.bash
+  ros2 launch robot_description gazebo_sim.launch.py
+
+  source ~/YOLO/yolov8_env/bin/activate
+python3 src/robot_application/robot_application/yolo_detector.py
+deactivate
